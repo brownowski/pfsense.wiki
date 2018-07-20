@@ -109,7 +109,7 @@ This should be hosted on some secure private signing server
 	echo "echo -n "\$sum" | openssl dgst -sign /root/repo.key -sha256 -binary" >> sign.sh
 	echo "echo" >> sign.sh
 	echo "echo CERT" >> sign.sh
-	echo "cat repo.pub" >> sign.sh
+	echo "cat /root/repo.pub" >> sign.sh
 	echo "echo END" >> sign.sh
 	chmod +x /root/sign.sh
 
@@ -118,6 +118,9 @@ This should be hosted on some secure private signing server
 	zpool create zroot /usr/MyFirewall/file1
 	zpool list
 
+Copy fingerprint file into /usr/MyFirewall/src/usr/local/share/MyFirewall/pkg/key/trusted/<sensiblename>
+
+Create .empty file in /usr/MyFirewall/src/usr/local/share/MyFirewall/pkg/key/revoked/
 
 # Forking repositories. Fork and change the following.
 If you use my git repository, it should work as a proof of concept on what is needed to build, but it will be outdated.. and I'm not intending to keep up with new/recent commits changes.. You can however check what commits i added to the 3 repositories to make the MyFirewall build succeed, so you can make similar changes in your own forks..
